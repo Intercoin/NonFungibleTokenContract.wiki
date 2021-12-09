@@ -7,3 +7,5 @@
 2. Remove unnecessary storage as much as possible, such as __gap variables ([here is the rationale for them](https://forum.openzeppelin.com/t/what-exactly-is-the-reason-for-uint256-50-private-gap/798))
 
 3. Turn modifiers into function calls sometimes
+
+4. Stop using SafeMath, there is no need after compiler version 0.8
