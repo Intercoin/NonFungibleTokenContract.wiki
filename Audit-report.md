@@ -18,7 +18,7 @@ An audit of the NFTSafeHooks contract was performed. Vulnerabilities of various 
 - Front-run of terms of sale by the author is impossible
 - Front-run of the commission is POSSIBLE. Immediately before putting a token up for sale, the owner can make an arbitrary commission and it will immediately apply to that sale. However, if the token already has a commission (and the token is put up for sale), new commission values that are higher than the previous value will not apply to it, but the owner can lower the commission and it will be applied to it.
 
-## Found vulnerabilities:
+## Detected vulnerabilities:
 - A critical vulnerability has been found in the contract. Attack vector: Alice puts up a token for sale on our marketplace for a small value. On another marketplace, she sells (the marketplace calls transferFrom) the token to Bob for a significant amount of tokens. Immediately she calls the buy function and redeems the token back for unfair price. The problem was that the token was removed from the sale on the secondary purchase, but not on the transfer. This vulnerability has been fixed.
 - The token operator could, in addition to token transactions, change information about all the series that the token owner owns, change the commission and other terms of token sales. Fixed
 - Series author could call setSeriesInfo, put onSaleUntil > current, but less than block.timestamp. In this case, an event was emitted even though the token was not actually available for sale. Fixed
